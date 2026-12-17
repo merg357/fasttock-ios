@@ -180,7 +180,7 @@ nav.bottom button.on{color:var(--brand)}
       <div class="name">FastTock</div>
       <div class="sub">Fasting timer — just a timer</div>
     </div>
-    <button class="prochip" id="hdrPro">PRO · $0.99</button>
+    <button class="prochip" id="hdrPro">INCLUDED</button>
   </div>
 </header>
 
@@ -218,18 +218,18 @@ nav.bottom button.on{color:var(--brand)}
     </div>
 
     <div class="card">
-      <div class="cardtitle"><h3>What's free</h3><span class="protag">FREE, FOREVER</span></div>
+      <div class="cardtitle"><h3>What's included</h3><span class="protag">FULL EDITION</span></div>
       <ul class="featlist">
         <li>The timer and the countdown ring</li>
         <li>All four standard plans: 16:8 · 18:6 · 20:4 · OMAD 23:1</li>
-        <li>Your last 30 days of history, with edit and delete</li>
+        <li>Your full history, with edit and delete</li>
         <li>A notification the moment your fast reaches its target</li>
         <li>An optional reminder when it's time to start the next fast</li>
       </ul>
     </div>
 
     <div class="card">
-      <div class="cardtitle"><h3>What Pro adds</h3><span class="protag">PRO · $0.99 ONE TIME</span></div>
+      <div class="cardtitle"><h3>Also included</h3><span class="protag">FULL EDITION</span></div>
       <ul class="featlist">
         <li>Unlimited history — every fast you've ever logged</li>
         <li>Streaks: current and longest, at the top of History</li>
@@ -237,20 +237,19 @@ nav.bottom button.on{color:var(--brand)}
         <li>Custom plans, any length from 1 to 168 hours</li>
         <li>CSV export of your full history</li>
       </ul>
-      <p class="small muted" style="margin:var(--sp-3) 0 0">One payment of $0.99 via the App Store. There is no subscription in this app, at any price, ever.</p>
+      <p class="small muted" style="margin:var(--sp-3) 0 0">Everything above is included. No in-app purchases, nothing held back, no subscription, ever.</p>
     </div>
 
     <div class="card">
       <h3 style="margin-bottom:var(--sp-2)">How to use it</h3>
       <ol class="steplist">
         <li><span><b>Start a fast.</b> Tap Start fasting above (or Start on the Timer tab). The ring counts down from your start time — close the app, restart the phone, it doesn't matter; the fast is exactly where the clock says it is.</span></li>
-        <li><span><b>Pick or change a plan.</b> Tap a plan chip on the Timer tab: 16:8, 18:6, 20:4, or OMAD. Pro can build custom plans in More → Plans.</span></li>
+        <li><span><b>Pick or change a plan.</b> Tap a plan chip on the Timer tab: 16:8, 18:6, 20:4, or OMAD. You can build custom plans in More → Plans.</span></li>
         <li><span><b>End a fast.</b> Tap End fast. Reached your target? It saves as complete and counts toward a streak. Ending early? You choose: save it, or discard it.</span></li>
-        <li><span><b>Read your history and streaks.</b> The History tab lists every fast with its plan, its duration, and whether you hit the target. Streaks (Pro) sit at the top.</span></li>
-        <li><span><b>Log your weight (Pro).</b> On the Weight tab, type a number and tap Add entry. The trend chart draws itself once you have two entries.</span></li>
+        <li><span><b>Read your history and streaks.</b> The History tab lists every fast with its plan, its duration, and whether you hit the target. Streaks sit at the top.</span></li>
+        <li><span><b>Log your weight.</b> On the Weight tab, type a number and tap Add entry. The trend chart draws itself once you have two entries.</span></li>
         <li><span><b>Set reminders.</b> In More → Notifications, turn on the fast-complete alert and, if you like, a nudge when your next fast is due. Allow notifications when your phone asks.</span></li>
-        <li><span><b>Export your history (Pro).</b> History tab → Export history as CSV. The file lands in the app's folder in your downloads.</span></li>
-        <li><span><b>Restore a purchase.</b> Reinstalled, or a new phone? More → FastTock Pro → Restore purchase, and your unlock comes back.</span></li>
+        <li><span><b>Export your history.</b> History tab → Export history as CSV. The file lands in the app's folder in your downloads.</span></li>
       </ol>
     </div>
 
@@ -314,7 +313,7 @@ nav.bottom button.on{color:var(--brand)}
     <div class="card" id="proCard"></div>
     <div class="card">
       <h3 style="margin-bottom:var(--sp-1)">Plans</h3>
-      <p class="small muted" style="margin:0 0 var(--sp-2)">The standard plans are free, forever. Custom plans are part of Pro.</p>
+      <p class="small muted" style="margin:0 0 var(--sp-2)">Custom plans are included, any length from 1 to 168 hours.</p>
       <div id="planList"></div>
       <button class="btn block" id="btnNewPlan" style="margin-top:var(--sp-2)">+ New custom plan</button>
     </div>
@@ -409,18 +408,15 @@ function completedDayNums(){ const set=new Set(); for(const h of S.history){ if(
 function currentStreak(){ const set=completedDayNums(); let n=localDayNum(Date.now()); if(!set.has(n)) n-=1; if(!set.has(n)) return 0; let c=0; while(set.has(n)){ c++; n--; } return c; }
 function longestStreak(){ const arr=[...completedDayNums()].sort((a,b)=>a-b); let best=0, run=0, prev=null; for(const n of arr){ run=(prev!==null && n===prev+1)?run+1:1; if(run>best) best=run; prev=n; } return best; }
 
-/* ---------- billing (Blackout pattern) ---------- */
-window.__billing = {status:"unknown", owned:false, price:null, debug:""};
-window.__onBilling = function(s){ try{ window.__billing = (typeof s==="string") ? JSON.parse(s) : s; }catch(e){ return; } if(window.__billing && window.__billing.owned && !S.proCache){ S.proCache = true; save(); } renderPro(); renderAll(); };
-function isPro(){ return !!(window.__billing && window.__billing.owned) || !!S.proCache; }
-function billingRefresh(){ try{ if(window.BillingBridge) BillingBridge.refresh(); }catch(e){} }
+/* ---------- FULL EDITION (2026-12-17) ----------
+   $0.99 paid-upfront: everything is included. isPro is pinned true;
+   no purchase, restore, or promo flow exists in this build. */
+window.__onBilling = function(){};
+function isPro(){ return true; }
+function billingRefresh(){ }
 
 /* ---------- promo codes: REMOVED on iOS (Jim's 2026-12-02 ruling: promo-code entry never ships on iOS) ---------- */
-function proSource(){
-  if(window.__billing && window.__billing.owned) return "store";
-  if(S.proCache) return "store";
-  return null;
-}
+function proSource(){ return "store"; }
 
 /* ---------- notification bridge ---------- */
 function bridge(){ return window.AndroidBridge || null; }
@@ -496,7 +492,7 @@ function renderPlanChips(){
   for(const p of allPlans()){
     html += '<button class="chip'+(p.id===S.planId?" on":"")+'" data-plan="'+p.id+'">'+esc(p.name)+'</button>';
   }
-  html += '<button class="chip lock" id="chipCustom">+ Custom'+(isPro()?"":" · Pro")+'</button>';
+  html += '<button class="chip" id="chipCustom">+ Custom</button>';
   w.innerHTML=html;
   w.querySelectorAll("[data-plan]").forEach(c=> c.addEventListener("click", ()=>{ S.planId=c.dataset.plan; save(); renderTimer(); }));
   $("chipCustom").addEventListener("click", ()=>{ if(isPro()) openPlanSheet(null); else openProSheet(); });
@@ -686,9 +682,6 @@ function renderHistory(){
       '<div class="stat"><div class="v" id="streakCur">'+currentStreak()+'</div><div class="k">Day streak</div></div>'+
       '<div class="stat"><div class="v" id="streakBest">'+longestStreak()+'</div><div class="k">Longest streak</div></div></div>'+
       '<p class="caption" style="margin:var(--sp-2) 0 0">A day counts when a fast that ended that day reached its target.</p></div>';
-  } else {
-    sc.innerHTML='<div class="lockcard"><div class="rowflex"><div class="tx" style="flex:1"><b>Streaks are part of Pro</b><div class="small muted">Current and longest streaks, calculated from your completed fasts.</div></div><button class="btn" id="streakUnlock">See Pro</button></div></div>';
-    $("streakUnlock").addEventListener("click", openProSheet);
   }
   const list=$("histList"), lock=$("histLock");
   const cutoff=Date.now()-FREE_DAYS*86400000;
@@ -702,11 +695,8 @@ function renderHistory(){
   }
   list.innerHTML=html;
   list.querySelectorAll("[data-hid]").forEach(r=> r.addEventListener("click", ()=>openHistSheet(r.dataset.hid)));
-  if(hidden>0){
-    lock.innerHTML='<div class="lockcard"><div class="rowflex"><div style="flex:1"><b>'+hidden+' older fast'+(hidden===1?"":"s")+'</b><div class="small muted">The free history shows the last '+FREE_DAYS+' days. Pro shows everything, forever.</div></div><button class="btn" id="histUnlock">See Pro</button></div></div>';
-    $("histUnlock").addEventListener("click", openProSheet);
-  } else lock.innerHTML="";
-  $("btnCsv").textContent = isPro() ? "Export history as CSV" : "Export history as CSV · Pro";
+  lock.innerHTML="";
+  $("btnCsv").textContent = "Export history as CSV";
 }
 $("btnCsv").addEventListener("click", ()=>{
   if(!isPro()){ openProSheet(); return; }
@@ -747,11 +737,6 @@ function openHistSheet(id){
 function dispW(kg){ return S.unit==="lb" ? (kg*2.20462).toFixed(1)+" lb" : kg.toFixed(1)+" kg"; }
 function renderWeight(){
   const w=$("weightBody");
-  if(!isPro()){
-    w.innerHTML='<div class="lockcard"><h3 style="margin-bottom:var(--sp-1)">Weight log is part of Pro</h3><p class="small muted" style="margin:0 0 var(--sp-3)">A simple weight log with a trend chart — you type the number, the app draws the line. No scales, no syncing, no advice.</p><button class="btn primary block" id="wUnlock">See Pro</button></div>';
-    $("wUnlock").addEventListener("click", openProSheet);
-    return;
-  }
   const rows=[...S.weights].sort((a,b)=> a.date<b.date ? 1 : -1);
   let chart="";
   if(S.weights.length>=2){
@@ -843,27 +828,11 @@ function openPlanSheet(){
 /* ---------- pro ---------- */
 function renderPro(){
   const chip=$("hdrPro"), card=$("proCard"); if(!card) return;
-  const b=window.__billing||{};
-  if(isPro()){
-    chip.textContent="PRO · OWNED"; chip.classList.add("owned");
-    const srcLine = '<div class="kv" style="margin-top:var(--sp-2)"><span>Unlock</span><b>Pro — App Store purchase</b></div>';
-    card.innerHTML='<h3 style="margin-bottom:var(--sp-1)">FastTock Pro — active</h3><p class="small muted" style="margin:0">Everything is unlocked: unlimited history, streaks, the weight log and chart, custom plans, and CSV export. One payment, yours for good. Thank you.</p>'+srcLine;
-    return;
-  }
-  chip.textContent="PRO · $0.99"; chip.classList.remove("owned");
-  const priceLine = b.price ? esc(b.price)+" — one time, no subscription." : "One-time payment of $0.99 via the App Store — never a subscription.";
-  let note="";
-  if(b.status==="unavailable") note='<p class="small" style="color:var(--warning); margin:var(--sp-2) 0 0">App Store billing isn\'t reachable on this device right now, so checkout can\'t open here. Nothing is faked: when the App Store is reachable, the button below starts the real one-time purchase.</p>';
-  card.innerHTML='<h3 style="margin-bottom:var(--sp-1)">FastTock Pro</h3>'+
-    '<p class="small muted" style="margin:0 0 var(--sp-2)">The timer and the standard plans are free, forever. Pro adds the rest, for one payment:</p>'+
-    '<div class="kv"><span>Unlimited history</span><b>Pro</b></div><div class="kv"><span>Streaks</span><b>Pro</b></div><div class="kv"><span>Weight log + trend chart</span><b>Pro</b></div><div class="kv"><span>Custom plans</span><b>Pro</b></div><div class="kv"><span>CSV export</span><b>Pro</b></div>'+
-    '<p class="small" style="margin:var(--sp-3) 0">'+priceLine+'</p>'+
-    '<button class="btn primary block" id="btnBuy">Unlock Pro — one time</button>'+
-    '<button class="btn ghost block" id="btnRestore" style="margin-top:var(--sp-1)">Restore purchase</button>'+note;
-  $("btnBuy").addEventListener("click", ()=>{ try{ if(window.BillingBridge) BillingBridge.buy(); else toast("Billing isn't available in this build"); }catch(e){ toast("Billing isn't reachable right now"); } });
-  $("btnRestore").addEventListener("click", ()=>{ billingRefresh(); toast("Checking the App Store for your purchase…"); });
+  chip.textContent="INCLUDED"; chip.classList.add("owned");
+  card.innerHTML='<h3 style="margin-bottom:var(--sp-1)">FastTock — Full Edition</h3><p class="small muted" style="margin:0">Everything is included: unlimited history, streaks, the weight log and chart, custom plans, and CSV export. No in-app purchases, nothing held back.</p>'+
+    '<div class="kv" style="margin-top:var(--sp-2)"><span>Edition</span><b>Full — everything included</b></div>';
 }
-$("hdrPro").addEventListener("click", ()=>{ if(!isPro()) openProSheet(); else goto("more"); });
+$("hdrPro").addEventListener("click", ()=>{ goto("more"); });
 function openProSheet(){ goto("more"); setTimeout(()=>{ const c=$("proCard"); if(c) c.scrollIntoView({behavior:"smooth", block:"start"}); }, 60); }
 
 /* ---------- notifications + settings ---------- */
